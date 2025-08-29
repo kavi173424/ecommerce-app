@@ -1,0 +1,32 @@
+<div class="products-layout">
+<aside class="side-panel">
+<ul class="category-list">
+<li *ngFor="let category of categories">
+<a href="#"
+
+           (click)="selectCategory(category); $event.preventDefault()"
+
+           [class.active]="activeCategory === category"
+
+           class="category-link">
+
+          {{ category }}
+</a>
+</li>
+</ul>
+</aside>
+<main class="main-content">
+<div class="product-grid d-flex flex-wrap gap-3">
+<mat-card class="product-card" *ngFor="let product of products" style="width: 220px;">
+<img mat-card-image [src]="'http://localhost:5177/' + product.imageUrl" alt="{{product.name}}" />
+<mat-card-title>{{ product.name }}</mat-card-title>
+<mat-card-subtitle>{{ product.price | currency }}</mat-card-subtitle>
+<mat-card-subtitle class="text-muted">Seller: {{product.sellerName}}</mat-card-subtitle>
+<mat-card-actions>
+<button mat-raised-button color="primary" (click)="addToCart(product)">Add to Cart</button>
+</mat-card-actions>
+</mat-card>
+</div>
+</main>
+</div>
+ 

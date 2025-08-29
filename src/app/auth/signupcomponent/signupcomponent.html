@@ -1,0 +1,18 @@
+<div class="container main-content d-flex justify-content-center align-items-center" style="height: 85vh;">
+<mat-card style="min-width:350px;">
+<h4 class="mb-3 text-center">Sign Up</h4>
+<form [formGroup]="signupForm" (ngSubmit)="signup()">
+<mat-form-field class="w-100">
+<input matInput placeholder="Username" formControlName="username" required />
+</mat-form-field>
+<mat-form-field class="w-100">
+<input matInput type="password" placeholder="Password" formControlName="password" required />
+</mat-form-field>
+<div class="d-flex justify-content-between mt-4">
+<button mat-raised-button color="primary" type="submit">Sign Up</button>
+<a routerLink="/login" mat-button>Login</a>
+</div>
+</form>
+</mat-card>
+</div>
+ 

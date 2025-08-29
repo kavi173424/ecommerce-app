@@ -1,0 +1,71 @@
+.products-layout {
+
+  display: flex;
+
+  gap: 32px;
+
+  
+  
+
+}
+
+.side-panel {
+
+  min-width: 160px;
+
+  background: #f684ea;
+
+  padding: 24px 12px;
+
+  border-radius: 10px;
+
+  box-shadow: 0 0 6px rgba(0,0,0,0.05);
+
+  height: fit-content;
+
+}
+
+.category-list {
+
+  list-style: none;
+
+  padding: 0;
+
+  
+
+  margin: 0;
+
+}
+
+.category-link {
+
+  display: block;
+
+  padding: 10px 14px;
+
+  margin-bottom: 10px;
+
+  border-radius: 18px;
+
+  color: #333333;
+
+  text-decoration: none;
+
+  font-size: 1.08em;
+
+  transition: background 0.2s;
+
+}
+
+.category-link.active,
+
+.category-link:hover {
+
+  background: #1976d2;
+
+  color: #fff;
+
+  font-weight: bold;
+
+}
+ 

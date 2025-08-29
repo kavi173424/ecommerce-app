@@ -1,0 +1,23 @@
+html, body {
+ height: 100%;
+ margin: 0;
+ padding: 0;
+ 
+}
+.wrapper {
+ min-height: 100vh; /* Full viewport height */
+ display: flex;
+ flex-direction: column;
+}
+.content {
+ flex: 1; /* Take up remaining space above footer */
+}
+/* Footer styling */
+.footer {
+ background: hsl(0, 33%, 99%);      /* Example background */
+ color: #fff;           /* Example text color */
+ text-align: center;
+ padding: 1em;
+ height: 60px;
+ width: 100%;        /* Example height */
+}

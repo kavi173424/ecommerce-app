@@ -1,0 +1,53 @@
+<div class="container mt-4">
+<div class="card p-4 mx-auto" style="max-width: 400px;">
+<h4>Post a New Product</h4>
+<form [formGroup]="productForm" (ngSubmit)="submitProduct()" novalidate>
+<div class="mb-3">
+<label for="name" class="form-label">Product Name</label>
+<input id="name" type="text" formControlName="name" class="form-control" placeholder="Enter product name" />
+       @if (productForm.get('name')?.touched && productForm.get('name')?.invalid) {
+<div class="text-danger small">Product name is required.</div>
+       }
+</div>
+<div class="mb-3">
+<label for="category" class="form-label">Category</label>
+<select id="category" formControlName="category" class="form-select">
+<option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+</select>
+       @if (productForm.get('category')?.touched && productForm.get('category')?.invalid) {
+<div class="text-danger small">Category is required.</div>
+       }
+</div>
+<div class="mb-3">
+<label for="price" class="form-label">Price</label>
+<input id="price" type="number" formControlName="price" class="form-control" placeholder="Enter price" min="1" />
+       @if (productForm.get('price')?.touched && productForm.get('price')?.invalid) {
+<div class="text-danger small">Price is required and must be at least 1.</div>
+       }
+</div>
+<div class="mb-3">
+<label for="imageFile" class="form-label">Upload Image</label>
+<input id="imageFile" type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control" />
+  
+       @if (uploadedImagePath) {
+<img [src]="'http://localhost:5177/' + uploadedImagePath" alt="Uploaded Image" class="img-thumbnail mt-2" />
+       }
+       @if (productForm.get('imageUrl')?.touched && productForm.get('imageUrl')?.invalid) {
+<div class="text-danger small">Image is required.</div>
+       }
+</div>
+<div class="mb-3">
+<label for="sellerName" class="form-label">Seller Name</label>
+<input id="sellerName" type="text" formControlName="sellerName" class="form-control" placeholder="Enter seller name" />
+       @if (productForm.get('sellerName')?.touched && productForm.get('sellerName')?.invalid) {
+<div class="text-danger small">Seller name is required.</div>
+       }
+</div>
+<button type="submit"
+             class="btn btn-primary w-100 mt-3"
+             [disabled]="productForm.invalid ">
+       Post Product
+</button>
+</form>
+</div>
+</div>
